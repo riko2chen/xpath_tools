@@ -2,6 +2,8 @@
 
 [![Release](https://img.shields.io/github/v/tag/riko2chen/xpath_tools?label=version)](https://github.com/riko2chen/xpath_tools/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/riko2chen/xpath_tools/release.yml?label=build)](https://github.com/riko2chen/xpath_tools/actions/workflows/release.yml)
+[![Twitter](https://img.shields.io/badge/Twitter-%40riko__time-111111?logo=x&logoColor=white)](https://x.com/riko_time)
+[![小红书](https://img.shields.io/badge/%E5%B0%8F%E7%BA%A2%E4%B9%A6-Riko%20Chen-FF2442?logoColor=white)](https://www.xiaohongshu.com/user/profile/67348b6a000000001d02e658)
 
 [English README](./README.md)
 
@@ -64,3 +66,21 @@ npm run build
 - 支持在 Side Panel 打开时自动注入，也支持手动注入当前页面
 - 支持主题切换和 20 种界面语言
 - 支持一键复制，并在复制成功后显示 Toast 提示
+
+## 支持作者
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-rikochen-FFDD00?logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/rikochen)
+
+开源地址：
+<https://github.com/riko2chen/xpath_tools>
+
+Buy Me a Coffee 链接：
+<https://buymeacoffee.com/rikochen>
+
+Buy Me a Coffee 二维码：
+
+<img src="https://riko2chen.github.io/buymeacoffee/qrcode_buymeacoffee.png" alt="Buy Me a Coffee QR" width="180" />
+
+微信二维码：
+
+<img src="https://riko2chen.github.io/buymeacoffee/qrcode_wechat.png" alt="WeChat QR" width="120" />

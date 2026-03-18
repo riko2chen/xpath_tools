@@ -2,6 +2,8 @@
 
 [![Release](https://img.shields.io/github/v/tag/riko2chen/xpath_tools?label=version)](https://github.com/riko2chen/xpath_tools/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/riko2chen/xpath_tools/release.yml?label=build)](https://github.com/riko2chen/xpath_tools/actions/workflows/release.yml)
+[![Twitter](https://img.shields.io/badge/Twitter-%40riko__time-111111?logo=x&logoColor=white)](https://x.com/riko_time)
+[![Xiaohongshu](https://img.shields.io/badge/Xiaohongshu-Riko%20Chen-FF2442?logoColor=white)](https://www.xiaohongshu.com/user/profile/67348b6a000000001d02e658)
 
 [中文说明](./README_ZH.md)
 
@@ -64,3 +66,21 @@ npm run build
 - Support manual injection and auto injection while the Side Panel is open
 - Support theme switching and 20 UI languages
 - Support quick copy with toast feedback
+
+## Support
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-rikochen-FFDD00?logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/rikochen)
+
+Open source URL:
+<https://github.com/riko2chen/xpath_tools>
+
+Buy Me a Coffee URL:
+<https://buymeacoffee.com/rikochen>
+
+Buy Me a Coffee QR:
+
+<img src="https://riko2chen.github.io/buymeacoffee/qrcode_buymeacoffee.png" alt="Buy Me a Coffee QR" width="180" />
+
+WeChat QR:
+
+<img src="https://riko2chen.github.io/buymeacoffee/qrcode_wechat.png" alt="WeChat QR" width="120" />
