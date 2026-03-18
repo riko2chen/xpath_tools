@@ -258,4 +258,37 @@ describe("hover inspector", () => {
     bridge.cleanup();
     overlay.cleanup();
   });
+
+  it("publishes a best candidate when hovering svg child elements", () => {
+    document.body.innerHTML = `
+      <main>
+        <button>
+          <svg viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z"></path>
+          </svg>
+        </button>
+      </main>
+    `;
+
+    const target = document.querySelector("path");
+    if (!target) {
+      throw new Error("expected target element");
+    }
+
+    const dispatchEventSpy = vi.spyOn(window, "dispatchEvent");
+    const overlay = createHighlightOverlay();
+    const bridge = createPageStateBridge({ overlay, getPreferences });
+
+    bridge.setHoveredElement(target);
+
+    const panelUpdateEvent = dispatchEventSpy.mock.calls.find(
+      ([event]) => event instanceof CustomEvent && event.type === "xpath-tools:panel-update"
+    )?.[0] as CustomEvent | undefined;
+
+    expect(panelUpdateEvent?.detail.bestCandidate).not.toBeNull();
+    expect(panelUpdateEvent?.detail.bestCandidate?.matchCount).toBe(1);
+
+    bridge.cleanup();
+    overlay.cleanup();
+  });
 });

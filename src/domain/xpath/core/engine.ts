@@ -619,8 +619,25 @@ export const generateSmartXPathCandidates = (
     ...buildAbsoluteFallback(element)
   ]);
 
-  return drafts
+  const rankedCandidates = drafts
     .map((draft) => enrichCandidate(draft, element, root))
-    .sort((left, right) => right.score - left.score)
-    .slice(0, topN);
+    .sort((left, right) => right.score - left.score);
+
+  const visibleCandidates = rankedCandidates.slice(0, topN);
+  const hasUniqueCandidate = visibleCandidates.some((candidate) => candidate.validationStatus === "valid_unique");
+
+  if (hasUniqueCandidate) {
+    return visibleCandidates;
+  }
+
+  const bestUniqueFallback = rankedCandidates.find((candidate) => candidate.validationStatus === "valid_unique");
+  if (!bestUniqueFallback) {
+    return visibleCandidates;
+  }
+
+  if (visibleCandidates.length < topN) {
+    return [...visibleCandidates, bestUniqueFallback];
+  }
+
+  return [...visibleCandidates.slice(0, Math.max(0, topN - 1)), bestUniqueFallback];
 };

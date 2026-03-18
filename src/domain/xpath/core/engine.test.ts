@@ -136,4 +136,73 @@ describe("generateSmartXPathCandidates", () => {
       candidates.some((candidate) => candidate.expression.includes("following-sibling::input"))
     ).toBe(false);
   });
+
+  it("still returns a unique fallback candidate for svg elements", () => {
+    document.body.innerHTML = `
+      <main>
+        <button>
+          <svg viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z"></path>
+          </svg>
+        </button>
+      </main>
+    `;
+
+    const target = document.querySelector("path");
+    if (!target) {
+      throw new Error("expected target element");
+    }
+
+    const candidates = generateSmartXPathCandidates(target, document, 20, {
+      disableTextMatching: true,
+      disableLabelMatching: true
+    });
+
+    expect(candidates.some((candidate) => candidate.validationStatus === "valid_unique")).toBe(true);
+  });
+
+  it("keeps a unique fallback candidate even when many stronger-looking candidates are ambiguous", () => {
+    document.body.innerHTML = `
+      <main>
+        <section class="results zone" role="region" data-kind="bucket">
+          <article class="card shell" data-slot="entry">
+            <div class="stack frame" role="group" data-node="target">
+              <button
+                class="action primary cta"
+                type="button"
+                name="open-item"
+                aria-label="Open item"
+                title="Open item"
+              ></button>
+            </div>
+          </article>
+        </section>
+        <section class="results zone" role="region" data-kind="bucket">
+          <article class="card shell" data-slot="entry">
+            <div class="stack frame" role="group" data-node="target">
+              <button
+                class="action primary cta"
+                type="button"
+                name="open-item"
+                aria-label="Open item"
+                title="Open item"
+              ></button>
+            </div>
+          </article>
+        </section>
+      </main>
+    `;
+
+    const target = document.querySelectorAll("button")[0];
+    if (!target) {
+      throw new Error("expected target element");
+    }
+
+    const candidates = generateSmartXPathCandidates(target, document, 20, {
+      disableTextMatching: true,
+      disableLabelMatching: true
+    });
+
+    expect(candidates.some((candidate) => candidate.validationStatus === "valid_unique")).toBe(true);
+  });
 });
