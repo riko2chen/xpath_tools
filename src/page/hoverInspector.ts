@@ -27,7 +27,7 @@ export const createHoverInspector = ({
   };
 
   const handlePointerMove = (event: PointerEvent) => {
-    if (!shiftPressed) {
+    if (!shiftPressed && !event.shiftKey) {
       return;
     }
 

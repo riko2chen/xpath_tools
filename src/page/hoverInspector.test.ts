@@ -72,6 +72,26 @@ describe("hover inspector", () => {
     inspector.cleanup();
   });
 
+  it("can inspect on pointer move when the event already carries shiftKey without a prior page keydown", () => {
+    const target = document.createElement("button");
+    document.body.append(target);
+
+    const seen: Element[] = [];
+    const inspector = createHoverInspector({
+      onTargetChange: (element) => {
+        if (element) {
+          seen.push(element);
+        }
+      }
+    });
+
+    target.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, shiftKey: true }));
+
+    expect(seen).toEqual([target]);
+
+    inspector.cleanup();
+  });
+
   it("updates the highlight overlay to the latest hovered target", () => {
     const first = document.createElement("div");
     const second = document.createElement("div");
