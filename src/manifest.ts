@@ -4,7 +4,7 @@ const manifest = defineManifest({
   manifest_version: 3,
   name: "XPath Tools",
   short_name: "XPath Tools",
-  version: "0.4.0",
+  version: "0.5.0",
   description: "Actions that help analyze and manipulate XPath expressions.",
   icons: {
     16: "icons/icon-16.png",
