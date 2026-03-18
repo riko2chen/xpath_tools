@@ -13,17 +13,17 @@ describe("LanguageSwitcher", () => {
     );
 
     const options = screen.getAllByRole("option");
-    expect(options.map((option) => option.textContent)).toEqual([
-      "English",
-      "简体中文"
-    ]);
+    expect(options).toHaveLength(20);
+    expect(options.map((option) => option.textContent)).toEqual(
+      expect.arrayContaining(["English", "简体中文", "日本語", "Français", "العربية", "Українська"])
+    );
   });
 
   it("falls back to the default locale when the current value is hidden", () => {
     render(
       <LanguageSwitcher
         label="Language"
-        value={"ja" as Locale}
+        value={"cs" as Locale}
         onChange={() => undefined}
       />
     );

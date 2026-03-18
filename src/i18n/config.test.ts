@@ -2,10 +2,28 @@ import { EXPOSED_LOCALES, LOCALE_LABELS, MESSAGES, MESSAGE_KEYS } from "./config
 
 describe("i18n config", () => {
   it("exposes only complete locales", () => {
-    expect(EXPOSED_LOCALES).toEqual(["en", "zh-CN"]);
-    expect(EXPOSED_LOCALES.map((locale) => LOCALE_LABELS[locale])).toEqual([
-      "English",
-      "简体中文"
+    expect(EXPOSED_LOCALES).toHaveLength(20);
+    expect(EXPOSED_LOCALES).toEqual([
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "nl",
+      "ru",
+      "tr",
+      "ar",
+      "hi",
+      "id",
+      "vi",
+      "th",
+      "pl",
+      "uk"
     ]);
   });
 

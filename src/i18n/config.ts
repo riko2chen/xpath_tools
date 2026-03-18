@@ -51,7 +51,28 @@ export const SUPPORTED_LOCALES = [
 ] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
-export const EXPOSED_LOCALES = ["en", "zh-CN"] as const satisfies readonly Locale[];
+export const EXPOSED_LOCALES = [
+  "en",
+  "zh-CN",
+  "zh-TW",
+  "ja",
+  "ko",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "it",
+  "nl",
+  "ru",
+  "tr",
+  "ar",
+  "hi",
+  "id",
+  "vi",
+  "th",
+  "pl",
+  "uk"
+] as const satisfies readonly Locale[];
 export type ExposedLocale = (typeof EXPOSED_LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_LABELS: Record<Locale, string> = {

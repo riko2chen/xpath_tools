@@ -291,10 +291,7 @@ export const OptionsApp = () => {
                 >
                   <span className="xpath-options__theme-swatch" aria-hidden="true" />
                   <span className="xpath-options__theme-name">
-                    {getThemeLabel(
-                      (preferences.language === "zh-CN" ? "zh-CN" : "en"),
-                      theme
-                    )}
+                    {getThemeLabel(preferences.language, theme)}
                   </span>
                 </button>
               ))}
