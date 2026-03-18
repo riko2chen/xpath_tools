@@ -153,4 +153,29 @@ describe("OptionsApp", () => {
     expect(await screen.findByRole("button", { name: /粉色/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /深紫/i })).toBeInTheDocument();
   });
+
+  it("renders the language switcher in the options toolbar card and keeps about below theme", async () => {
+    getMock.mockResolvedValue({
+      language: "en",
+      theme: "pink",
+      autoInject: true,
+      whitelist: [],
+      blacklist: [],
+      disableTextMatching: true,
+      disableLabelMatching: true
+    });
+
+    const { container } = render(<OptionsApp />);
+
+    await screen.findByRole("heading", { name: "Theme" });
+
+    expect(container.querySelector(".xpath-options__lang-card .xpath-panel__select")).not.toBeNull();
+
+    const side = container.querySelector(".xpath-options__side");
+    const sideCards = side?.querySelectorAll("section");
+
+    expect(sideCards).toHaveLength(2);
+    expect(sideCards?.[0]).toHaveClass("xpath-options__card--theme");
+    expect(sideCards?.[1]).toHaveClass("xpath-options__about");
+  });
 });

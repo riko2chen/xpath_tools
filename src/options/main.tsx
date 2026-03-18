@@ -117,7 +117,7 @@ export const OptionsApp = () => {
     <main className="xpath-options">
       <div className="xpath-options__layout">
         <div className="xpath-options__toolbar">
-          <div className="xpath-options__lang">
+          <div className="xpath-options__lang xpath-options__lang-card">
             <span className="xpath-options__label">{t("language")}</span>
             <LanguageSwitcher
               label={t("language")}
@@ -266,56 +266,58 @@ export const OptionsApp = () => {
             </div>
           </section>
 
-          <section className="xpath-options__card xpath-options__card--theme">
-            <h2>{t("theme")}</h2>
-            <div className="xpath-options__theme-grid">
-              {THEME_NAMES.map((theme) => (
-                <button
-                  key={theme}
-                  className={`xpath-options__theme-button${
-                    preferences.theme === theme ? " xpath-options__theme-button--active" : ""
-                  }`}
-                  type="button"
-                  style={{ "--xpath-theme-swatch": THEME_TOKENS[theme].primary } as CSSProperties}
-                  onClick={() => {
-                    setPreferences((current) =>
-                    current
-                      ? {
-                          ...current,
-                          theme
-                        }
-                      : current
-                    );
-                    void saveThemePreference(theme);
-                  }}
-                >
-                  <span className="xpath-options__theme-swatch" aria-hidden="true" />
-                  <span className="xpath-options__theme-name">
-                    {getThemeLabel(preferences.language, theme)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </section>
-        </div>
+          <div className="xpath-options__side">
+            <section className="xpath-options__card xpath-options__card--theme">
+              <h2>{t("theme")}</h2>
+              <div className="xpath-options__theme-grid">
+                {THEME_NAMES.map((theme) => (
+                  <button
+                    key={theme}
+                    className={`xpath-options__theme-button${
+                      preferences.theme === theme ? " xpath-options__theme-button--active" : ""
+                    }`}
+                    type="button"
+                    style={{ "--xpath-theme-swatch": THEME_TOKENS[theme].primary } as CSSProperties}
+                    onClick={() => {
+                      setPreferences((current) =>
+                      current
+                        ? {
+                            ...current,
+                            theme
+                          }
+                        : current
+                      );
+                      void saveThemePreference(theme);
+                    }}
+                  >
+                    <span className="xpath-options__theme-swatch" aria-hidden="true" />
+                    <span className="xpath-options__theme-name">
+                      {getThemeLabel(preferences.language, theme)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
 
-        <section className="xpath-options__card xpath-options__about">
-          <h2>{t("aboutTitle")}</h2>
-          <div>
-            <strong>XPath Tools</strong>
-            <p>{t("aboutDescription")}</p>
+            <section className="xpath-options__card xpath-options__about">
+              <h2>{t("aboutTitle")}</h2>
+              <div>
+                <strong>XPath Tools</strong>
+                <p>{t("aboutDescription")}</p>
+              </div>
+              <div className="xpath-options__actions">
+                <a
+                  className="xpath-options__link"
+                  href="https://github.com/riko2chen/xpath_tools"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("openSourceTitle")}
+                </a>
+              </div>
+            </section>
           </div>
-          <div className="xpath-options__actions">
-            <a
-              className="xpath-options__link"
-              href="https://github.com/riko2chen/xpath_tools"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("openSourceTitle")}
-            </a>
-          </div>
-        </section>
+        </div>
       </div>
     </main>
   );

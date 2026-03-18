@@ -6,8 +6,18 @@ const manifest = defineManifest({
   short_name: "XPath Tools",
   version: "0.4.0",
   description: "Actions that help analyze and manipulate XPath expressions.",
+  icons: {
+    16: "icons/icon-16.png",
+    32: "icons/icon-32.png",
+    48: "icons/icon-48.png",
+    128: "icons/icon-128.png"
+  },
   action: {
-    default_title: "XPath Tools"
+    default_title: "XPath Tools",
+    default_icon: {
+      16: "icons/icon-16.png",
+      32: "icons/icon-32.png"
+    }
   },
   side_panel: {
     default_path: "sidepanel.html"
