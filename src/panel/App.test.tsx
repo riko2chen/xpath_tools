@@ -255,4 +255,20 @@ describe("Panel App shell", () => {
     const input = await screen.findByLabelText("Best Match");
     expect(input).toHaveAttribute("placeholder", "Hold Shift and hover any element");
   });
+
+  it("shows a toast when a copy-success event is received", async () => {
+    render(<App />);
+
+    await screen.findByRole("heading", { name: "Best Match" });
+
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent("xpath-tools:show-toast", {
+          detail: { kind: "copy-success" }
+        })
+      );
+    });
+
+    expect(await screen.findByRole("status")).toHaveTextContent("Copied");
+  });
 });

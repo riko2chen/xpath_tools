@@ -40,7 +40,8 @@ const zhCN = {
   supportSitesDescription: "面向通用网站设计，优先适配语义结构较稳定的 DOM 页面。",
   supportTitle: "支持",
   supportDescription: "由 Mads 维护。可通过下方链接查看支持站点、帮助信息和开源仓库。",
-  openSourceTitle: "开源项目"
+  openSourceTitle: "开源项目",
+  copiedToast: "已复制"
 };
 
 export default zhCN;

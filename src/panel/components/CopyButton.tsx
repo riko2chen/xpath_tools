@@ -16,6 +16,11 @@ const CopyButton = ({
   const handleClick = async () => {
     await navigator.clipboard?.writeText(text);
     setCopied(true);
+    window.dispatchEvent(
+      new CustomEvent("xpath-tools:show-toast", {
+        detail: { kind: "copy-success" }
+      })
+    );
     window.setTimeout(() => setCopied(false), 1200);
   };
 

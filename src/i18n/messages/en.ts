@@ -40,7 +40,8 @@ const en = {
   supportSitesDescription: "Designed for general websites, with preference toward stable semantic DOM structures.",
   supportTitle: "Support",
   supportDescription: "Maintained by Mads. Use the links below for help, source code, and supported site notes.",
-  openSourceTitle: "Open Source"
+  openSourceTitle: "Open Source",
+  copiedToast: "Copied"
 };
 
 export default en;

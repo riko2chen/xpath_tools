@@ -478,6 +478,23 @@
   align-items: center;
 }
 
+.xpath-panel__toast {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  align-self: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--xpath-primary) 24%, #cbd5e1);
+  background: color-mix(in srgb, var(--xpath-primary-container) 92%, #ffffff);
+  color: color-mix(in srgb, var(--xpath-primary) 26%, #0f172a);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--xpath-primary) 16%, rgba(15, 23, 42, 0.12));
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  z-index: 2;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xpath-panel__collapsible-toggle,
   .xpath-panel__collapsible-toggle-icon,

@@ -17,6 +17,7 @@ const RUNTIME_STATUS_EVENT = "xpath-tools:runtime-status";
 const TOGGLE_AUTO_INJECT_EVENT = "xpath-tools:toggle-auto-inject";
 const REQUEST_INJECT_EVENT = "xpath-tools:request-inject-current-page";
 const ADD_DOMAIN_RULE_EVENT = "xpath-tools:add-domain-rule";
+const SHOW_TOAST_EVENT = "xpath-tools:show-toast";
 
 const createInitialRuntimeStatus = (): RuntimeStatusPayload => ({
   autoInject: true,
@@ -29,6 +30,7 @@ const createInitialRuntimeStatus = (): RuntimeStatusPayload => ({
 const App = ({ initialState }: AppProps) => {
   const [state, setState] = useState(() => initialState ?? createInitialPanelState());
   const [runtimeStatus, setRuntimeStatus] = useState<RuntimeStatusPayload>(createInitialRuntimeStatus);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const bestMatchValue = state.bestMatchExpression;
   const alternatives = state.alternatives;
@@ -129,6 +131,30 @@ const App = ({ initialState }: AppProps) => {
       chrome.storage?.onChanged.removeListener(handleStorageChange);
     };
   }, []);
+
+  useEffect(() => {
+    let timeoutId = 0;
+
+    const handleToast = (event: Event) => {
+      const customEvent = event as CustomEvent<{ kind?: string }>;
+      if (customEvent.detail?.kind !== "copy-success") {
+        return;
+      }
+
+      window.clearTimeout(timeoutId);
+      setToastMessage(t("copiedToast"));
+      timeoutId = window.setTimeout(() => {
+        setToastMessage(null);
+      }, 1400);
+    };
+
+    window.addEventListener(SHOW_TOAST_EVENT, handleToast as EventListener);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      window.removeEventListener(SHOW_TOAST_EVENT, handleToast as EventListener);
+    };
+  }, [state.language]);
 
   const t = (key: Parameters<typeof getMessage>[1]) => getMessage(state.language, key);
   const statusMessage =
@@ -300,6 +326,12 @@ const App = ({ initialState }: AppProps) => {
         countLabel={(count) => `${count} alternatives`}
         alternatives={alternatives}
       />
+
+      {toastMessage ? (
+        <div className="xpath-panel__toast" role="status" aria-live="polite">
+          {toastMessage}
+        </div>
+      ) : null}
     </div>
   );
 };
