@@ -30,7 +30,7 @@ describe("panel collapsible cards", () => {
   it("keeps footer info visible without a collapse toggle", () => {
     render(<FooterInfo />);
 
-    expect(screen.getByRole("link", { name: "Support" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Open Source" })).toBeVisible();
     expect(screen.queryByRole("button", { name: /About Plugin/ })).not.toBeInTheDocument();
   });
 });

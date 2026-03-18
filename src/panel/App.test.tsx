@@ -33,7 +33,23 @@ describe("Panel App shell", () => {
     expect(screen.queryByText("Target Introduction")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Best Match" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Matched Text" })).toBeInTheDocument();
-    expect(screen.getByText("No element is currently selected.")).toBeInTheDocument();
+    expect(screen.queryByText("No element is currently selected.")).not.toBeInTheDocument();
+  });
+
+  it("uses material-style action button variants for runtime controls", async () => {
+    render(<App />);
+
+    await screen.findByRole("heading", { name: "Best Match" });
+
+    expect(screen.getByRole("button", { name: "Inject Current Page" })).toHaveClass(
+      "xpath-panel__action-button--primary"
+    );
+    expect(screen.getByRole("button", { name: "Add to Whitelist" })).toHaveClass(
+      "xpath-panel__action-button--tonal"
+    );
+    expect(screen.getByRole("button", { name: "Add to Blacklist" })).toHaveClass(
+      "xpath-panel__action-button--outline"
+    );
   });
 
   it("does not render More Options by default", async () => {

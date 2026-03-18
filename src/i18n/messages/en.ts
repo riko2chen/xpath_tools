@@ -35,11 +35,7 @@ const en = {
   saveWhitelist: "Save Whitelist",
   saveBlacklist: "Save Blacklist",
   aboutTitle: "About",
-  aboutDescription: "A Chrome extension for inspecting page elements, generating stable XPath candidates, and previewing selection results in a side panel workflow.",
-  supportSitesTitle: "Support Sites",
-  supportSitesDescription: "Designed for general websites, with preference toward stable semantic DOM structures.",
-  supportTitle: "Support",
-  supportDescription: "Maintained by Mads. Use the links below for help, source code, and supported site notes.",
+  aboutDescription: "A Chrome extension for inspecting page elements, generating stable XPath candidates, and reviewing the best selector directly in a side panel workflow.",
   openSourceTitle: "Open Source",
   copiedToast: "Copied"
 };

@@ -15,7 +15,7 @@ describe("FooterInfo", () => {
   it("renders the footer action links immediately", () => {
     render(<FooterInfo />);
 
-    expect(screen.getByRole("link", { name: "Support Sites" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open Source" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Support Sites" })).not.toBeInTheDocument();
   });
 });

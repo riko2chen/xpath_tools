@@ -245,7 +245,7 @@ const App = ({ initialState }: AppProps) => {
         </div>
         <div className="xpath-panel__runtime-actions">
           <button
-            className="xpath-panel__action-button"
+            className="xpath-panel__action-button xpath-panel__action-button--tonal"
             disabled={!runtimeStatus.currentDomain}
             type="button"
             onClick={() => {
@@ -265,7 +265,7 @@ const App = ({ initialState }: AppProps) => {
             {t("addToWhitelist")}
           </button>
           <button
-            className="xpath-panel__action-button"
+            className="xpath-panel__action-button xpath-panel__action-button--outline"
             disabled={!runtimeStatus.currentDomain}
             type="button"
             onClick={() => {
@@ -314,13 +314,6 @@ const App = ({ initialState }: AppProps) => {
       />
 
       <MatchedTextCard title={t("matchedText")} label="Matched Text" value={state.matchedText} />
-
-      {!state.bestCandidate ? (
-        <section className="xpath-panel__section xpath-panel__empty">
-          <p>{t("noSelection")}</p>
-        </section>
-      ) : null}
-
       <MoreOptionsCard
         title={t("moreOptions")}
         countLabel={(count) => `${count} alternatives`}

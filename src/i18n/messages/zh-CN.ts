@@ -35,11 +35,7 @@ const zhCN = {
   saveWhitelist: "保存白名单",
   saveBlacklist: "保存黑名单",
   aboutTitle: "关于",
-  aboutDescription: "一个用于检查页面元素、生成稳定 XPath 候选，并在侧边栏中预览选择结果的 Chrome 插件。",
-  supportSitesTitle: "支持站点",
-  supportSitesDescription: "面向通用网站设计，优先适配语义结构较稳定的 DOM 页面。",
-  supportTitle: "支持",
-  supportDescription: "由 Mads 维护。可通过下方链接查看支持站点、帮助信息和开源仓库。",
+  aboutDescription: "一个用于检查页面元素、生成稳定 XPath 候选，并在侧边栏流程里查看最佳选择器的 Chrome 插件。",
   openSourceTitle: "开源项目",
   copiedToast: "已复制"
 };

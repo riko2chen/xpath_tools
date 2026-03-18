@@ -306,28 +306,12 @@ export const OptionsApp = () => {
           <h2>{t("aboutTitle")}</h2>
           <div>
             <strong>XPath Tools</strong>
-            <p>
-              {t("aboutDescription")}
-            </p>
-          </div>
-          <div>
-            <strong>{t("supportSitesTitle")}</strong>
-            <p>{t("supportSitesDescription")}</p>
-          </div>
-          <div>
-            <strong>{t("supportTitle")}</strong>
-            <p>{t("supportDescription")}</p>
+            <p>{t("aboutDescription")}</p>
           </div>
           <div className="xpath-options__actions">
-            <a className="xpath-options__link" href="https://example.com/sites" target="_blank" rel="noreferrer">
-              {t("supportSitesTitle")}
-            </a>
-            <a className="xpath-options__link" href="https://github.com/mads" target="_blank" rel="noreferrer">
-              {t("supportTitle")}
-            </a>
             <a
               className="xpath-options__link"
-              href="https://github.com/mads/xpath-tools"
+              href="https://github.com/riko2chen/xpath_tools"
               target="_blank"
               rel="noreferrer"
             >
