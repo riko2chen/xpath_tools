@@ -16,7 +16,8 @@ const manifest = defineManifest({
   background: {
     service_worker: "src/background/service-worker.ts"
   },
-  permissions: ["activeTab", "scripting", "storage", "sidePanel", "tabs"]
+  permissions: ["activeTab", "scripting", "storage", "sidePanel", "tabs"],
+  host_permissions: ["http://*/*", "https://*/*"]
 });
 
 export default manifest;
