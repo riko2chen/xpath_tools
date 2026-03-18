@@ -178,4 +178,24 @@ describe("OptionsApp", () => {
     expect(sideCards?.[0]).toHaveClass("xpath-options__card--theme");
     expect(sideCards?.[1]).toHaveClass("xpath-options__about");
   });
+
+  it("renders about metadata and shows the full open source url", async () => {
+    getMock.mockResolvedValue({
+      language: "zh-CN",
+      theme: "pink",
+      autoInject: true,
+      whitelist: [],
+      blacklist: [],
+      disableTextMatching: true,
+      disableLabelMatching: true
+    });
+
+    render(<OptionsApp />);
+
+    expect(await screen.findByText("版本 0.4.0")).toBeInTheDocument();
+    expect(screen.getByText("本扩展不收集、存储或上传任何个人数据。")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /https:\/\/github\.com\/riko2chen\/xpath_tools/i })
+    ).toHaveAttribute("href", "https://github.com/riko2chen/xpath_tools");
+  });
 });

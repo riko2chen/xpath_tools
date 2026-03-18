@@ -289,6 +289,15 @@
   gap: 12px;
 }
 
+.xpath-options__about-meta {
+  display: grid;
+  gap: 6px;
+}
+
+.xpath-options__about-meta p {
+  margin: 0;
+}
+
 .xpath-options__actions {
   display: flex;
   flex-wrap: wrap;
@@ -307,6 +316,31 @@
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
+}
+
+.xpath-options__link--full {
+  width: 100%;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.xpath-options__link-title {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--xpath-primary) 34%, #475569);
+}
+
+.xpath-options__link-url {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--xpath-primary) 18%, #0f172a);
+  word-break: break-all;
 }
 
 @media (max-width: 800px) {

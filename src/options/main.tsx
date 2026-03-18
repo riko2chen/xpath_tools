@@ -99,6 +99,13 @@ export const OptionsApp = () => {
   }
 
   const t = (key: Parameters<typeof getMessage>[1]) => getMessage(preferences.language, key);
+  const isChinese = preferences.language === "zh-CN";
+  const aboutVersionText = isChinese ? "版本 0.4.0" : "Version 0.4.0";
+  const aboutPrivacyText = isChinese
+    ? "本扩展不收集、存储或上传任何个人数据。"
+    : "This extension does not collect, store, or upload any personal data.";
+  const aboutCopyrightText = "Copyright © 2026 Riko. All rights reserved.";
+  const openSourceUrl = "https://github.com/riko2chen/xpath_tools";
 
   const persistDomainList = async (key: DomainListKey, rawValue: string) => {
     const nextDomains = parseDomains(rawValue);
@@ -305,14 +312,20 @@ export const OptionsApp = () => {
                 <strong>XPath Tools</strong>
                 <p>{t("aboutDescription")}</p>
               </div>
+              <div className="xpath-options__about-meta">
+                <p>{aboutVersionText}</p>
+                <p>{aboutPrivacyText}</p>
+                <p>{aboutCopyrightText}</p>
+              </div>
               <div className="xpath-options__actions">
                 <a
-                  className="xpath-options__link"
-                  href="https://github.com/riko2chen/xpath_tools"
+                  className="xpath-options__link xpath-options__link--full"
+                  href={openSourceUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {t("openSourceTitle")}
+                  <span className="xpath-options__link-title">{t("openSourceTitle")}</span>
+                  <span className="xpath-options__link-url">{openSourceUrl}</span>
                 </a>
               </div>
             </section>
