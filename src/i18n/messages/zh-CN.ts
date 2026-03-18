@@ -18,7 +18,7 @@ const zhCN = {
   injectionIdle: "未注入",
   injectionBlocked: "黑名单已拦截",
   injectionWhitelist: "不在白名单内",
-  injectionUnsupported: "当前页面不支持",
+  injectionUnsupported: "不支持的注入",
   settingsTitle: "XPath Tools 设置",
   settingsIntro: "在一个页面里配置侧边栏主题、注入规则和项目信息。",
   matchingRules: "匹配规则",

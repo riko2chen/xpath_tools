@@ -52,6 +52,11 @@ export const getHostnameFromUrl = (url?: string | null) => {
   }
 };
 
+const UNSUPPORTED_HOSTS = new Set(["chrome.google.com", "chromewebstore.google.com"]);
+
+export const isUnsupportedInjectionHost = (hostname: string) =>
+  UNSUPPORTED_HOSTS.has(normalizeDomainRule(hostname));
+
 export const evaluateInjectionPolicy = (
   url: string | null | undefined,
   preferences: InjectionPolicyPreferences
@@ -60,6 +65,15 @@ export const evaluateInjectionPolicy = (
   if (!hostname) {
     return {
       hostname: null,
+      supported: false,
+      autoInjectAllowed: false,
+      reason: "unsupported"
+    };
+  }
+
+  if (isUnsupportedInjectionHost(hostname)) {
+    return {
+      hostname,
       supported: false,
       autoInjectAllowed: false,
       reason: "unsupported"

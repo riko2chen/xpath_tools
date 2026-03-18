@@ -18,7 +18,7 @@ const en = {
   injectionIdle: "Not Injected",
   injectionBlocked: "Blocked by blacklist",
   injectionWhitelist: "Not in whitelist",
-  injectionUnsupported: "Unsupported page",
+  injectionUnsupported: "Injection unsupported",
   settingsTitle: "XPath Tools Settings",
   settingsIntro: "Configure the side panel theme, injection rules, and project information in one place.",
   matchingRules: "Matching Rules",

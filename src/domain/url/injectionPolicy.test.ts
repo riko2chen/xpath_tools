@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   evaluateInjectionPolicy,
+  isUnsupportedInjectionHost,
   matchDomainRule,
   normalizeDomainRule
 } from "./injectionPolicy";
@@ -22,6 +23,24 @@ describe("injection policy", () => {
       })
     ).toMatchObject({
       hostname: null,
+      supported: false,
+      autoInjectAllowed: false,
+      reason: "unsupported"
+    });
+  });
+
+  it("treats chrome web store hosts as unsupported injection targets", () => {
+    expect(isUnsupportedInjectionHost("chrome.google.com")).toBe(true);
+    expect(isUnsupportedInjectionHost("chromewebstore.google.com")).toBe(true);
+
+    expect(
+      evaluateInjectionPolicy("https://chrome.google.com/webstore/category/extensions", {
+        autoInject: true,
+        whitelist: [],
+        blacklist: []
+      })
+    ).toMatchObject({
+      hostname: "chrome.google.com",
       supported: false,
       autoInjectAllowed: false,
       reason: "unsupported"
