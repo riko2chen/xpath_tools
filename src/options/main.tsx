@@ -34,9 +34,16 @@ export const OptionsApp = () => {
       setPreferences(nextPreferences);
       setWhitelistInput(nextPreferences.whitelist.join("\n"));
       setBlacklistInput(nextPreferences.blacklist.join("\n"));
-      applyThemeToDocument(nextPreferences.theme);
     });
   }, []);
+
+  useEffect(() => {
+    if (!preferences) {
+      return;
+    }
+
+    applyThemeToDocument(preferences.theme);
+  }, [preferences]);
 
   useEffect(() => {
     const handleStorageChange = (
@@ -78,8 +85,6 @@ export const OptionsApp = () => {
       if (changes.blacklist?.newValue) {
         setBlacklistInput((changes.blacklist.newValue as string[]).join("\n"));
       }
-
-      applyThemeToDocument(nextTheme);
     };
 
     chrome.storage?.onChanged.addListener(handleStorageChange);
@@ -261,7 +266,7 @@ export const OptionsApp = () => {
             </div>
           </section>
 
-          <section className="xpath-options__card">
+          <section className="xpath-options__card xpath-options__card--theme">
             <h2>{t("theme")}</h2>
             <div className="xpath-options__theme-grid">
               {THEME_NAMES.map((theme) => (
@@ -274,14 +279,13 @@ export const OptionsApp = () => {
                   style={{ "--xpath-theme-swatch": THEME_TOKENS[theme].primary } as CSSProperties}
                   onClick={() => {
                     setPreferences((current) =>
-                      current
-                        ? {
-                            ...current,
-                            theme
-                          }
-                        : current
+                    current
+                      ? {
+                          ...current,
+                          theme
+                        }
+                      : current
                     );
-                    applyThemeToDocument(theme);
                     void saveThemePreference(theme);
                   }}
                 >

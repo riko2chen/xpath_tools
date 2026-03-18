@@ -4,10 +4,14 @@ import { OptionsApp } from "./main";
 describe("OptionsApp", () => {
   const getMock = vi.fn();
   const setMock = vi.fn();
+  const addListenerMock = vi.fn();
+  const removeListenerMock = vi.fn();
 
   beforeEach(() => {
     getMock.mockReset();
     setMock.mockReset();
+    addListenerMock.mockReset();
+    removeListenerMock.mockReset();
 
     globalThis.chrome = {
       storage: {
@@ -16,8 +20,8 @@ describe("OptionsApp", () => {
           set: setMock
         } as unknown as chrome.storage.LocalStorageArea,
         onChanged: {
-          addListener: vi.fn(),
-          removeListener: vi.fn()
+          addListener: addListenerMock,
+          removeListener: removeListenerMock
         }
       }
     } as unknown as typeof chrome;
@@ -91,6 +95,46 @@ describe("OptionsApp", () => {
 
     expect(document.documentElement.style.getPropertyValue("--xpath-primary")).toBe("#1e88e5");
     expect(document.body.style.getPropertyValue("--xpath-primary-container")).toBe("#e3f2fd");
+  });
+
+  it("updates the selected theme button immediately when a new theme is chosen", async () => {
+    getMock.mockResolvedValue({
+      language: "en",
+      theme: "pink",
+      autoInject: true,
+      whitelist: [],
+      blacklist: [],
+      disableTextMatching: true,
+      disableLabelMatching: true
+    });
+
+    render(<OptionsApp />);
+
+    const blueButton = await screen.findByRole("button", { name: /blue/i });
+    fireEvent.click(blueButton);
+
+    expect(blueButton).toHaveClass("xpath-options__theme-button--active");
+    expect(document.documentElement.style.getPropertyValue("--xpath-primary")).toBe("#1e88e5");
+    expect(setMock).toHaveBeenCalledWith({ theme: "blue" });
+  });
+
+  it("uses a non-stretched theme card layout so the palette stays pinned to the top", async () => {
+    getMock.mockResolvedValue({
+      language: "en",
+      theme: "pink",
+      autoInject: true,
+      whitelist: [],
+      blacklist: [],
+      disableTextMatching: true,
+      disableLabelMatching: true
+    });
+
+    render(<OptionsApp />);
+
+    const themeHeading = await screen.findByRole("heading", { name: "Theme" });
+    const themeCard = themeHeading.closest("section");
+
+    expect(themeCard).toHaveClass("xpath-options__card--theme");
   });
 
   it("localizes theme option labels", async () => {

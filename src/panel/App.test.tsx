@@ -3,15 +3,21 @@ import { createInitialPanelState } from "../state/store";
 import App from "./App";
 
 describe("Panel App shell", () => {
+  const addListenerMock = vi.fn();
+  const removeListenerMock = vi.fn();
+
   beforeEach(() => {
+    addListenerMock.mockReset();
+    removeListenerMock.mockReset();
+
     globalThis.chrome = {
       runtime: {
         openOptionsPage: vi.fn()
       },
       storage: {
         onChanged: {
-          addListener: vi.fn(),
-          removeListener: vi.fn()
+          addListener: addListenerMock,
+          removeListener: removeListenerMock
         }
       }
     } as unknown as typeof chrome;
@@ -212,6 +218,35 @@ describe("Panel App shell", () => {
           event.detail.expression === "//*[@id='focus-target']"
       )
     ).toBe(true);
+  });
+
+  it("refreshes panel theme immediately when the stored theme changes", async () => {
+    render(<App />);
+
+    await screen.findByRole("heading", { name: "Best Match" });
+
+    const storageListener = addListenerMock.mock.calls[0]?.[0] as
+      | ((changes: Record<string, chrome.storage.StorageChange>, areaName: string) => void)
+      | undefined;
+
+    if (!storageListener) {
+      throw new Error("expected storage listener");
+    }
+
+    act(() => {
+      storageListener(
+        {
+          theme: {
+            oldValue: "pink",
+            newValue: "blue"
+          }
+        },
+        "local"
+      );
+    });
+
+    expect(document.documentElement.style.getPropertyValue("--xpath-primary")).toBe("#1e88e5");
+    expect(document.body.style.getPropertyValue("--xpath-primary-container")).toBe("#e3f2fd");
   });
 
   it("shows the best match hint inside the input when no element is selected", async () => {
