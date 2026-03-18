@@ -123,4 +123,26 @@ describe("MoreOptionsCard", () => {
       "xpath-panel__alternative-list-wrap"
     );
   });
+
+  it("uses auto height when rendering the full 5 visible alternatives", () => {
+    const alternatives: RankedXPathCandidate[] = Array.from({ length: 5 }, (_, index) => ({
+      kind: "absolute",
+      expression: `//*[@id='container-${index + 1}']//div[@data-slot='item-${index + 1}']//button[@type='button']`,
+      matchCount: 1,
+      matchedText: `Option ${index + 1}`,
+      score: 100 - index
+    }));
+
+    render(
+      <MoreOptionsCard
+        title="More Options"
+        countLabel={countLabel}
+        alternatives={alternatives}
+      />
+    );
+
+    expect(screen.getByTestId("collapsible-section-body")).toHaveClass(
+      "xpath-panel__alternative-list-wrap--auto"
+    );
+  });
 });
