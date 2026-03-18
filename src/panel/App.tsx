@@ -167,6 +167,8 @@ const App = ({ initialState }: AppProps) => {
           : runtimeStatus.reason === "unsupported"
             ? t("injectionUnsupported")
             : t("injectionIdle");
+  const injectionTitle = `${t("pageInjection")}${statusMessage}`;
+  const canInjectCurrentPage = !runtimeStatus.currentPageInjected && runtimeStatus.supported;
 
   return (
     <div className="xpath-panel">
@@ -202,8 +204,20 @@ const App = ({ initialState }: AppProps) => {
 
       <section className="xpath-panel__section xpath-panel__runtime">
         <div className="xpath-panel__section-header">
-          <h2>{t("pageInjection")}</h2>
-          <span className="xpath-panel__chip">{statusMessage}</span>
+          <h2>{injectionTitle}</h2>
+          <button
+            className="xpath-panel__action-button xpath-panel__action-button--primary xpath-panel__action-button--header"
+            disabled={!canInjectCurrentPage}
+            type="button"
+            onClick={() => {
+              if (!canInjectCurrentPage) {
+                return;
+              }
+              window.dispatchEvent(new CustomEvent(REQUEST_INJECT_EVENT));
+            }}
+          >
+            {t("injectCurrentPage")}
+          </button>
         </div>
         <label className="xpath-panel__runtime-toggle">
           <span>{t("autoApply")}</span>
@@ -220,17 +234,6 @@ const App = ({ initialState }: AppProps) => {
             }}
           />
         </label>
-        <div className="xpath-panel__runtime-actions">
-          <button
-            className="xpath-panel__action-button xpath-panel__action-button--primary"
-            type="button"
-            onClick={() => {
-              window.dispatchEvent(new CustomEvent(REQUEST_INJECT_EVENT));
-            }}
-          >
-            {t("injectCurrentPage")}
-          </button>
-        </div>
         <div className="xpath-panel__runtime-domain">
           <span className="xpath-panel__label">{t("currentDomain")}</span>
           <strong>{runtimeStatus.currentDomain ?? t("unknownDomain")}</strong>

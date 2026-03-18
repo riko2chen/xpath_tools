@@ -110,10 +110,6 @@
   gap: 10px;
 }
 
-.xpath-panel__runtime-actions:first-of-type {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .xpath-panel__action-button {
   position: relative;
   display: inline-flex;
@@ -175,6 +171,10 @@
 
 .xpath-panel__action-button--primary:hover:not(:disabled) {
   background: color-mix(in srgb, var(--xpath-primary) 88%, #111827);
+}
+
+.xpath-panel__action-button--header {
+  min-width: 138px;
 }
 
 .xpath-panel__action-button--tonal {

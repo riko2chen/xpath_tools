@@ -42,7 +42,8 @@ describe("Panel App shell", () => {
     await screen.findByRole("heading", { name: "Best Match" });
 
     expect(screen.getByRole("button", { name: "Inject Current Page" })).toHaveClass(
-      "xpath-panel__action-button--primary"
+      "xpath-panel__action-button--primary",
+      "xpath-panel__action-button--header"
     );
     expect(screen.getByRole("button", { name: "Add to Whitelist" })).toHaveClass(
       "xpath-panel__action-button--tonal"
@@ -50,6 +51,32 @@ describe("Panel App shell", () => {
     expect(screen.getByRole("button", { name: "Add to Blacklist" })).toHaveClass(
       "xpath-panel__action-button--outline"
     );
+  });
+
+  it("moves runtime status into the title and disables inject when already injected", async () => {
+    render(<App />);
+
+    await screen.findByRole("heading", { name: "Best Match" });
+
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent("xpath-tools:runtime-status", {
+          detail: {
+            autoInject: true,
+            currentPageInjected: true,
+            currentDomain: "example.com",
+            supported: true,
+            reason: "eligible"
+          }
+        })
+      );
+    });
+
+    expect(
+      await screen.findByRole("heading", { name: "Current Page: Injected" })
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Not Injected")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Inject Current Page" })).toBeDisabled();
   });
 
   it("does not render More Options by default", async () => {
