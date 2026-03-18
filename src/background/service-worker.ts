@@ -41,9 +41,25 @@ const clearInjected = (tabId: number) => {
   injectedTabWindowIds.delete(tabId);
 };
 
+const hasInjectedRuntime = async (tabId: number) => {
+  try {
+    const response = await chrome.tabs.sendMessage(tabId, {
+      type: "xpath-tools:get-panel-state"
+    } satisfies XPathToolsMessage);
+    return typeof response === "object" && response !== null;
+  } catch {
+    return false;
+  }
+};
+
 const injectTab = async (tab: chrome.tabs.Tab) => {
   if (typeof tab.id !== "number" || typeof tab.windowId !== "number") {
     return false;
+  }
+
+  if (await hasInjectedRuntime(tab.id)) {
+    markInjected(tab.id, tab.windowId);
+    return true;
   }
 
   const files = getContentScriptFiles();
@@ -84,15 +100,21 @@ const buildRuntimeStatus = async (windowId?: number): Promise<RuntimeStatusPaylo
   const preferences = await loadPreferences();
   const tab = await getActiveTab(windowId);
   const policy = evaluateInjectionPolicy(tab?.url, preferences);
+  const isInjected =
+    typeof tab?.id === "number"
+      ? injectedTabWindowIds.has(tab.id) || (await hasInjectedRuntime(tab.id))
+      : false;
+
+  if (typeof tab?.id === "number" && typeof tab.windowId === "number" && isInjected) {
+    markInjected(tab.id, tab.windowId);
+  }
 
   return {
     autoInject: preferences.autoInject,
-    currentPageInjected: typeof tab?.id === "number" ? injectedTabWindowIds.has(tab.id) : false,
+    currentPageInjected: isInjected,
     currentDomain: policy.hostname,
     supported: policy.supported,
-    reason: policy.supported && typeof tab?.id === "number" && injectedTabWindowIds.has(tab.id)
-      ? "eligible"
-      : policy.reason
+    reason: policy.supported && isInjected ? "eligible" : policy.reason
   };
 };
 
@@ -148,7 +170,6 @@ chrome.action.onClicked.addListener((tab) => {
   void handleActionClick(tab);
 });
 chrome.tabs.onActivated.addListener(({ tabId, windowId }) => {
-  clearInjected(tabId);
   if (!openWindowIds.has(windowId)) {
     return;
   }

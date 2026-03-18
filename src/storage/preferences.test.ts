@@ -1,6 +1,7 @@
 import { createHighlightOverlay } from "../page/highlightOverlay";
 import {
   DEFAULT_PREFERENCES,
+  applyThemeToDocument,
   loadPreferences,
   saveAutoInjectPreference,
   saveDomainListPreference,
@@ -110,5 +111,22 @@ describe("preferences", () => {
     expect(setMock).toHaveBeenCalledWith({ autoInject: false });
     expect(setMock).toHaveBeenCalledWith({ whitelist: ["example.com"] });
     expect(setMock).toHaveBeenCalledWith({ blacklist: ["blocked.example.com"] });
+  });
+
+  it("applies theme variables directly to panel and options roots", () => {
+    document.body.innerHTML = `
+      <div class="xpath-panel"></div>
+      <main class="xpath-options"></main>
+    `;
+
+    applyThemeToDocument("blue");
+
+    const panel = document.querySelector(".xpath-panel") as HTMLElement | null;
+    const options = document.querySelector(".xpath-options") as HTMLElement | null;
+
+    expect(panel?.style.getPropertyValue("--xpath-primary")).toBe(THEME_TOKENS.blue.primary);
+    expect(options?.style.getPropertyValue("--xpath-primary-container")).toBe(
+      THEME_TOKENS.blue.primaryContainer
+    );
   });
 });

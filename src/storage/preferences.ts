@@ -214,7 +214,13 @@ export const saveDomainListPreference = async (key: DomainListKey, domains: stri
 export const applyThemeToDocument = (themeName: ThemeName) => {
   const theme = THEME_TOKENS[themeName];
 
-  for (const node of [document.documentElement, document.body]) {
+  const themedRoots = [
+    document.documentElement,
+    document.body,
+    ...Array.from(document.querySelectorAll<HTMLElement>(".xpath-panel, .xpath-options"))
+  ];
+
+  for (const node of themedRoots) {
     node?.style.setProperty("--xpath-primary", theme.primary);
     node?.style.setProperty("--xpath-primary-container", theme.primaryContainer);
     node?.style.setProperty("--xpath-highlight-overlay", theme.overlay);

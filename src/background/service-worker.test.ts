@@ -190,4 +190,36 @@ describe("service worker injection", () => {
       });
     });
   });
+
+  it("reports the current page as injected when the content runtime responds after a worker restart", async () => {
+    const { runtimeMessageListener, sendMessage } = await setup();
+    const sendResponse = vi.fn();
+
+    sendMessage.mockResolvedValueOnce({
+      bestCandidate: null,
+      alternatives: [],
+      bestMatchExpression: "",
+      matchedText: "",
+      error: null
+    });
+
+    runtimeMessageListener?.(
+      {
+        type: "xpath-tools:get-runtime-status"
+      },
+      {} as chrome.runtime.MessageSender,
+      sendResponse
+    );
+
+    await vi.waitFor(() => {
+      expect(sendMessage).toHaveBeenCalledWith(7, {
+        type: "xpath-tools:get-panel-state"
+      });
+      expect(sendResponse).toHaveBeenCalledWith(
+        expect.objectContaining({
+          currentPageInjected: true
+        })
+      );
+    });
+  });
 });
