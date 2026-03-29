@@ -17,15 +17,29 @@ XPath Tools 是一个用于检查网页元素并生成稳定 XPath 选择器的 
 
 ## 安装方式
 
-目前推荐 3 种安装方式。
+目前提供 3 种安装方式。
 
 ### 1. Chrome Web Store
 
-状态：进行中。
+推荐大多数用户优先使用这种方式。
+
+已上架：
+<https://chromewebstore.google.com/detail/xpath-tools/dgcngfeodlpcgpihinndjhabeifmjcmc>
+
+文字版搜索安装方式：
+
+1. 打开 Chrome 浏览器
+2. 在 Google 中搜索 `XPath Tools Chrome extension` 或 `XPath Tools`
+3. 打开名称为 `XPath Tools` 的 Chrome Web Store 结果
+4. 确认插件名称和发布者信息无误
+5. 点击 `Add to Chrome`
+6. 在弹窗中确认安装
+
+安装完成后，点击扩展图标即可打开 Side Panel。
 
 ### 2. 从 GitHub Releases 下载安装
 
-推荐大多数用户优先使用这种方式。
+如果你希望手动安装，或者需要一份本地解压后的插件目录，可以使用这种方式。
 
 1. 打开 Releases 页面：<https://github.com/riko2chen/xpath_tools/releases>
 2. 下载最新版本的发布包

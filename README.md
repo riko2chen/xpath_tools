@@ -17,15 +17,29 @@ It helps you inspect the current element with `Shift + Hover`, compare multiple 
 
 ## Installation
 
-There are currently 3 recommended ways to install this extension.
+There are currently 3 ways to install this extension.
 
 ### 1. Chrome Web Store
 
-Status: Coming soon.
+Recommended for most users.
+
+Now available:
+<https://chromewebstore.google.com/detail/xpath-tools/dgcngfeodlpcgpihinndjhabeifmjcmc>
+
+Search and install by text:
+
+1. Open Chrome
+2. Search for `XPath Tools Chrome extension` or `XPath Tools` in Google
+3. Open the Chrome Web Store result named `XPath Tools`
+4. Confirm the publisher and extension name match
+5. Click `Add to Chrome`
+6. Approve the install prompt
+
+After installation, click the extension icon to open the Side Panel.
 
 ### 2. Download from GitHub Releases
 
-Recommended for most users.
+Recommended if you prefer manual installation or need an unpacked local copy.
 
 1. Open the Releases page: <https://github.com/riko2chen/xpath_tools/releases>
 2. Download the latest release package
